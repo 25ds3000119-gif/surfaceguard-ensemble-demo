@@ -4,11 +4,10 @@ from pathlib import Path
 from PIL import Image, ImageOps, UnidentifiedImageError
 import streamlit as st
 
-from model import CLASSES, Ensemble, prepare_image
-
-
 @st.cache_resource
 def load_ensemble():
+    from model import Ensemble
+
     return Ensemble(Path(__file__).with_name("weights.pt"))
 
 
@@ -19,6 +18,8 @@ upload = st.file_uploader("Surface strip", type=["png", "jpg", "jpeg"],
                           help="Use a 25:4 image, such as 800 × 128 or 1600 × 256.")
 
 if upload is not None:
+    from model import CLASSES, prepare_image
+
     try:
         with Image.open(upload) as image:
             rgb = prepare_image(ImageOps.exif_transpose(image))
